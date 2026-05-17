@@ -15,7 +15,18 @@ const Header = ({ searchQuery, setSearchQuery, statusFilter, setStatusFilter, on
   return (
     <header className="header glass">
       <div className="header-brand">
-        <img src="/logo.png" alt="HireTrack Logo" className="header-logo-img" style={{ height: '36px', width: 'auto', objectFit: 'contain', marginLeft: '-10px' }} />
+        <img 
+          src="/logo.png" 
+          alt="HireTrack Logo" 
+          className="header-logo-img" 
+          style={{ 
+            height: '38px', 
+            width: 'auto', 
+            objectFit: 'contain', 
+            marginLeft: '-10px',
+            filter: 'drop-shadow(0px 0px 1px rgba(255,255,255,0.8)) drop-shadow(0px 0px 2px rgba(255,255,255,0.3)) saturate(1.2) contrast(1.1)'
+          }} 
+        />
         <div className="header-text" style={{ display: 'none' }}>
           <h1>HireTrack</h1>
           <span>Job Application Tracker</span>
