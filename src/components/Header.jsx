@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search, Plus, Download } from 'lucide-react';
+import logoImage from '../assets/images/logo.png';
 
 const Header = ({ searchQuery, setSearchQuery, statusFilter, setStatusFilter, onAddClick, applications }) => {
   const handleExport = () => {
@@ -16,7 +17,7 @@ const Header = ({ searchQuery, setSearchQuery, statusFilter, setStatusFilter, on
     <header className="header glass">
       <div className="header-brand">
         <img 
-          src="/logo.png" 
+          src={logoImage} 
           alt="HireTrack Logo" 
           className="header-logo-img" 
           style={{ 
