@@ -1,0 +1,61 @@
+import React from 'react';
+import { Search, Plus, Download } from 'lucide-react';
+
+const Header = ({ searchQuery, setSearchQuery, statusFilter, setStatusFilter, onAddClick, applications }) => {
+  const handleExport = () => {
+    const blob = new Blob([JSON.stringify(applications, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `hiretrack-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <header className="header glass">
+      <div className="header-brand">
+        <img src="/logo.png" alt="HireTrack Logo" className="header-logo-img" style={{ width: '42px', height: '42px', objectFit: 'contain' }} />
+        <div className="header-text">
+          <h1>HireTrack</h1>
+          <span>Job Application Tracker</span>
+        </div>
+      </div>
+
+      <div className="header-controls">
+        <div className="search-bar">
+          <Search size={15} />
+          <input
+            type="text"
+            placeholder="Search company or role…"
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+          />
+        </div>
+
+        <select
+          className="filter-select"
+          value={statusFilter}
+          onChange={e => setStatusFilter(e.target.value)}
+        >
+          <option value="all">All Statuses</option>
+          <option value="applied">Applied</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+
+        <button className="btn-export" onClick={handleExport} title="Export as JSON">
+          <Download size={14} />
+          Export
+        </button>
+
+        <button className="btn-primary" onClick={onAddClick}>
+          <Plus size={16} />
+          Add Application
+        </button>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
